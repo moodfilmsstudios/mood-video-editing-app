@@ -1,3 +1,4 @@
+
 package com.zaitxcode.opencut.ui.home
 
 import androidx.compose.foundation.background
@@ -52,19 +53,11 @@ import com.zaitxcode.opencut.OpenCutApp
 import com.zaitxcode.opencut.core.account.UserProfile
 import com.zaitxcode.opencut.core.editor.newProject
 import com.zaitxcode.opencut.core.model.Project
-import com.zaitxcode.opencut.ui.theme.BrandLogo
 import com.zaitxcode.opencut.ui.theme.FreeBadge
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.zaitxcode.opencut.R
 
-/**
- * The project list.
- *
- * It is the entry point of the app: it lists the drafts stored on the device and
- * offers to create a new one. The account button opens the profile and plan page;
- * signing in is optional and never gates a feature.
- */
 @Composable
 fun HomeScreen(
     onOpenProject: (String) -> Unit,
@@ -74,12 +67,12 @@ fun HomeScreen(
     val context = LocalContext.current
     val app = context.applicationContext as OpenCutApp
     val scope = rememberCoroutineScope()
+
     var projects by remember { mutableStateOf<List<Project>>(emptyList()) }
     var profile by remember { mutableStateOf<UserProfile?>(null) }
 
-    // Refresh whenever the screen comes back to the foreground, so a project
-    // created or deleted in the editor shows up as soon as the user returns.
     val lifecycleOwner = LocalLifecycleOwner.current
+
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             projects = app.projectStore.listProjects()
@@ -90,23 +83,38 @@ fun HomeScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column(Modifier.padding(start = 20.dp, end = 12.dp, top = 28.dp, bottom = 8.dp)) {
+            Column(
+                Modifier.padding(
+                    start = 20.dp,
+                    end = 12.dp,
+                    top = 28.dp,
+                    bottom = 8.dp
+                )
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    BrandLogo(markSize = 34.dp, fontSize = 24, modifier = Modifier.weight(1f))
+
+                    Text(
+                        text = "MOVARA CUT",
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f)
+                    )
+
                     IconButton(onClick = onOpenAccount) {
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
                                 .background(
-                                    Color(profile?.avatarColor ?: 0xFF2A2A30.toInt()),
+                                    Color(profile?.avatarColor ?: 0xFF2A2A30.toInt())
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (profile == null) {
                                 Icon(
                                     Icons.Default.Person,
-                                    contentDescription = stringResource(R.string.home_account),
+                                    contentDescription = "Account",
                                     tint = Color.White,
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -121,31 +129,37 @@ fun HomeScreen(
                         }
                     }
                 }
+
                 Spacer(Modifier.height(6.dp))
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = stringResource(R.string.home_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+
                     Spacer(Modifier.width(10.dp))
                     FreeBadge()
                 }
             }
         },
     ) { padding ->
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 16.dp),
         ) {
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+
                 Button(
                     onClick = {
                         scope.launch {
@@ -163,9 +177,12 @@ fun HomeScreen(
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.home_new_project))
                 }
+
                 OutlinedButton(
                     onClick = {
-                        scope.launch { projects = app.projectStore.listProjects() }
+                        scope.launch {
+                            projects = app.projectStore.listProjects()
+                        }
                     },
                     modifier = Modifier.weight(1f),
                 ) {
@@ -176,6 +193,7 @@ fun HomeScreen(
             }
 
             if (projects.isEmpty()) {
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -188,16 +206,24 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+
             } else {
+
                 LazyColumn(
                     modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
+                    contentPadding = PaddingValues(
+                        top = 8.dp,
+                        bottom = 24.dp
+                    ),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(projects, key = { it.id }) { project ->
+
                         ProjectRow(
                             project = project,
-                            onClick = { onOpenProject(project.id) },
+                            onClick = {
+                                onOpenProject(project.id)
+                            },
                             onDelete = {
                                 scope.launch {
                                     app.projectStore.deleteProject(project.id)
@@ -227,6 +253,7 @@ private fun ProjectRow(
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+
         Box(
             modifier = Modifier
                 .size(56.dp)
@@ -241,13 +268,17 @@ private fun ProjectRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+
         Spacer(Modifier.width(14.dp))
+
         Column(Modifier.weight(1f)) {
+
             Text(
                 text = project.name,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+
             Text(
                 text = stringResource(
                     R.string.home_clips,
@@ -258,13 +289,16 @@ private fun ProjectRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+
         OutlinedButton(onClick = onDelete) {
-            Text(stringResource(R.string.home_delete), color = Color(0xFFFF6B6B))
+            Text(
+                stringResource(R.string.home_delete),
+                color = Color(0xFFFF6B6B)
+            )
         }
     }
 }
 
-/** Formats a microsecond duration as `m:ss`. */
 fun formatDuration(durationUs: Long): String {
     val totalSeconds = durationUs / 1_000_000
     val minutes = totalSeconds / 60
