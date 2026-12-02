@@ -1,12 +1,14 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- MOVARA CUT BRANDING -->
     <string name="app_name">Movara Cut - Video Editor &amp; Maker</string>
 
     <!-- Home -->
     <string name="home_title">Projects</string>
     <string name="home_new_project">New project</string>
     <string name="home_empty">No projects yet. Tap New project to start editing.</string>
-    <string name="home_subtitle">An open source video editor</string>
+    <string name="home_subtitle">Create. Edit. Inspire.</string>
     <string name="home_free_badge">FREE FOREVER</string>
     <string name="home_refresh">Refresh</string>
     <string name="home_delete">Delete</string>
@@ -15,14 +17,14 @@
     <string name="home_account">Account</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_title">Movaracut</string>
-    <string name="onboarding_subtitle">An open source video editor</string>
+    <string name="onboarding_title">MOVARA CUT</string>
+    <string name="onboarding_subtitle">Video Editor &amp; Maker</string>
     <string name="onboarding_free_title">Everything is free</string>
     <string name="onboarding_free_body">No subscription, no credits, no watermark.</string>
     <string name="onboarding_account_title">No account required</string>
     <string name="onboarding_account_body">Edit offline and keep your drafts on this device.</string>
-    <string name="onboarding_open_title">Open source</string>
-    <string name="onboarding_open_body">MIT licensed, auditable and forkable.</string>
+    <string name="onboarding_open_title">Your creative studio</string>
+    <string name="onboarding_open_body">Create and edit videos with Movara Cut.</string>
     <string name="onboarding_guest">Continue without an account</string>
     <string name="onboarding_account">Create a local account</string>
 
