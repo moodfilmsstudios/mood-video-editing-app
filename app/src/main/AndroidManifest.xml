@@ -25,7 +25,7 @@
         android:required="false" />
 
     <application
-        android:name=".OpenCutApp"
+        android:name=".Movara cut - video editor & maker"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
