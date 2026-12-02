@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenCut</string>
+    <string name="app_name">Movara Cut - Video Editor &amp; Maker</string>
 
     <!-- Home -->
     <string name="home_title">Projects</string>
@@ -15,7 +15,7 @@
     <string name="home_account">Account</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_title">OpenCut</string>
+    <string name="onboarding_title">Movaracut</string>
     <string name="onboarding_subtitle">An open source video editor</string>
     <string name="onboarding_free_title">Everything is free</string>
     <string name="onboarding_free_body">No subscription, no credits, no watermark.</string>
