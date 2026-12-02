@@ -1,4 +1,4 @@
-# OpenCut
+# MOOD VIDEO EDITING 
 
 An open-source video editor for Android.
 
